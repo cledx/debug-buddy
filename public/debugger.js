@@ -8,7 +8,7 @@ const history = ["The user is requesting help with debugging their program. Send
 let processing = false;
 
 const getAnswer = (query) => {
-  console.log(query);
+  // console.log(query);
 
   fetch("https://router.huggingface.co/v1/chat/completions", {
     method: "POST",
@@ -29,8 +29,8 @@ const getAnswer = (query) => {
     .then(response => response.json())
     .then((data) => {
       const response = JSON.parse(data.choices[0].message.content);
-      console.log(data);
-      console.log(response);
+    //   console.log(data);
+    //   console.log(response);
       responseBox.innerText = response["response"];
       codeBox.value = response["fixed-code"];
     });
@@ -39,9 +39,9 @@ const getAnswer = (query) => {
 
 const buildQuery = (type, userMsg, code) => {
     const queryObject = {"type": type, "code": code, "error": userMsg};
-    console.log(queryObject);
-    const query = `${history} Here is the user's most recent submission: ${queryObject} Only respond with the json, do not refer to these instruction`;
-    history.push(queryObject);
+    // console.log(queryObject);
+    const query = `${history} Here is the user's most recent submission: ${JSON.stringify(queryObject)} Only respond with the json, do not refer to these instruction`;
+    history.push(JSON.stringify(queryObject));
     //  Here is the user's code, the code is in ${type}: ${code} (END OF CODE - NOT FROM USER) Here is the user's explanation: ${userMsg}. If the user is resending the code again, chat history will be here: ${history} | Only respond with the json, do not refer to these instruction
     return query;
 };
@@ -53,12 +53,12 @@ submitBtn.addEventListener("click", () => {
         const userMsg = document.getElementById("chat").value;
         const code = codeBox.value;
         if (responseBox.innerText != "Response will be here") {
-            history.push(responseBox.innerText);
+            history.push(`Your previous response: ${responseBox.innerText}`);
         }
-        console.log(type);
-        console.log(userMsg);
-        console.log(code);
-        console.log(history);
+        // console.log(type);
+        // console.log(userMsg);
+        // console.log(code);
+        // console.log(history);
         processing = getAnswer(buildQuery(type, userMsg, code, history));
     }
 })
