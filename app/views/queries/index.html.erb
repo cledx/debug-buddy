@@ -1,0 +1,35 @@
+<main class="page">
+  <!-- LEFT: place to paste code -->
+  <section class="panel code-panel">
+    <div class="panel-control">
+      <select class="panel-select" aria-label="Dropdown menu">
+        <option selected>Code Language</option>
+        <option value="Ruby">Ruby</option>
+        <option value="HTML">HTML</option>
+        <option value="ERB">ERB</option>
+        <option value="Javascript">Javascript</option>
+      </select>
+    </div>
+
+    <textarea class="code-textarea" placeholder="Paste your code here" id="code"></textarea>
+  </section>
+
+  <!-- RIGHT: chat stack -->
+  <section class="right">
+    <div class="panel chat-panel">
+      <div class="chat-log" id="response-box">
+        Response will be here
+      </div>
+    </div>
+
+    <div class="panel input-panel">
+      <input class="chat-input" type="text" placeholder="User chat input" id="chat" />
+    </div>
+
+    <div class="bottom-row">
+      <button class="submit-btn" type="button">Submit</button>
+    </div>
+  </section>
+</main>
+
+<script src="/debugger.js"></script>

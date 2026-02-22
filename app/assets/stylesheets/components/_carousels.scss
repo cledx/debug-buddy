@@ -1,0 +1,33 @@
+.square-wrapper {
+  width: 320px;   // change size as you like
+}
+
+.square-card {
+  aspect-ratio: 1 / 1;   // magic square
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: flex-end;
+  padding: 1rem;
+  border-radius: 12px;
+}
+
+.carousel-stage {
+  position: relative;
+  width: fit-content;        // shrink-wrap to your square card
+  margin: 0 auto;            // keep centred
+}
+
+#listsCarousel .carousel-control-prev,
+#listsCarousel .carousel-control-next {
+  width: auto;               // stop bootstrap stretching them
+  opacity: 1;
+}
+
+#listsCarousel .carousel-control-prev {
+  left: -70px;               // bring left arrow close (tweak)
+}
+
+#listsCarousel .carousel-control-next {
+  right: -70px;              // bring right arrow close (tweak)
+}
